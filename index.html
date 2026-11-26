@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudDoc AWS | Portal de Procesamiento Serverless</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.15); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Navbar -->
+    <nav class="border-b border-slate-800 bg-slate-900/80 sticky top-0 z-10 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center font-bold text-slate-950 shadow-lg shadow-orange-500/20">
+                    CD
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg tracking-tight text-white">CloudDoc <span class="text-amber-400 font-semibold">AWS</span></h1>
+                    <p class="text-xs text-slate-400">Arquitectura Serverless &bull; Foro de Proyectos</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>API Gateway Activo (us-east-1)</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl w-full mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 flex-grow">
+        
+        <!-- Left Column: Form & Architecture Info -->
+        <div class="lg:col-span-5 space-y-6">
+            <div class="glass-card rounded-2xl p-6 shadow-xl">
+                <h2 class="text-xl font-semibold text-white mb-1">Procesar Documento</h2>
+                <p class="text-sm text-slate-400 mb-6">Envía un registro hacia Amazon API Gateway, procesado por AWS Lambda y almacenado en DynamoDB.</p>
+
+                <form id="docForm" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-2">Nombre del Documento / Comprobante</label>
+                        <input type="text" id="fileNameInput" required placeholder="Ej. factura_proveedor_2026.pdf"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-2">Endpoint AWS API Gateway</label>
+                        <input type="text" id="apiUrlInput" value="https://dmwvbh6t42.execute-api.us-east-1.amazonaws.com/procesar"
+                            class="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-800 text-xs text-slate-400 font-mono focus:outline-none focus:border-slate-600">
+                    </div>
+
+                    <button type="submit" id="submitBtn"
+                        class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-semibold shadow-lg shadow-orange-500/20 transition transform active:scale-[0.99] flex items-center justify-center space-x-2">
+                        <span>Enviar a la Nube AWS</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </form>
+
+                <!-- Quick Presets for Demo -->
+                <div class="mt-6 pt-5 border-t border-slate-800">
+                    <p class="text-xs text-slate-400 mb-2.5">Ejemplos rápidos para demostración:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="setExample('contrato_servicios_q4.pdf')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">contrato_servicios_q4.pdf</button>
+                        <button type="button" onclick="setExample('recibo_nomina_nov.xml')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">recibo_nomina_nov.xml</button>
+                        <button type="button" onclick="setExample('reporte_auditoria.pdf')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">reporte_auditoria.pdf</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Architecture Pill Card -->
+            <div class="glass-card rounded-2xl p-5">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Flujo de Infraestructura</h3>
+                <div class="flex items-center justify-between text-xs text-slate-300 font-medium">
+                    <span class="px-2.5 py-1.5 rounded bg-slate-800 border border-slate-700">Frontend</span>
+                    <span class="text-amber-500">&rarr;</span>
+                    <span class="px-2.5 py-1.5 rounded bg-slate-800 border border-slate-700">API Gateway</span>
+                    <span class="text-amber-500">&rarr;</span>
+                    <span class="px-2.5 py-1.5 rounded bg-slate-800 border border-slate-700">Lambda</span>
+                    <span class="text-amber-500">&rarr;</span>
+                    <span class="px-2.5 py-1.5 rounded bg-slate-800 border border-slate-700">DynamoDB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Live Telemetry & Results -->
+        <div class="lg:col-span-7 space-y-6">
+            <!-- Metrics -->
+            <div class="grid grid-cols-3 gap-4">
+                <div class="glass-card rounded-xl p-4">
+                    <p class="text-xs text-slate-400">Peticiones Exitosas</p>
+                    <p id="statCount" class="text-2xl font-bold text-white mt-1">0</p>
+                </div>
+                <div class="glass-card rounded-xl p-4">
+                    <p class="text-xs text-slate-400">Última Latencia</p>
+                    <p id="statLatency" class="text-2xl font-bold text-amber-400 mt-1">-- ms</p>
+                </div>
+                <div class="glass-card rounded-xl p-4">
+                    <p class="text-xs text-slate-400">Estado HTTP</p>
+                    <p id="statStatus" class="text-2xl font-bold text-emerald-400 mt-1">Listo</p>
+                </div>
+            </div>
+
+            <!-- JSON Response Viewer -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-semibold text-white">Respuesta en Vivo de AWS Lambda (JSON)</h3>
+                    <span id="badgeTime" class="text-xs text-slate-400">Esperando petición...</span>
+                </div>
+                <pre id="jsonOutput" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-emerald-400 font-mono overflow-x-auto min-h-[130px] leading-relaxed">{
+  "estado": "EN_ESPERA",
+  "detalle": "Ingresa un nombre de documento y presiona 'Enviar a la Nube AWS' para invocar el backend."
+}</pre>
+            </div>
+
+            <!-- History Table -->
+            <div class="glass-card rounded-2xl p-6">
+                <h3 class="text-sm font-semibold text-white mb-4">Historial de Registros en Sesión (DynamoDB)</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-xs text-slate-400 uppercase">
+                                <th class="pb-3 font-medium">Documento</th>
+                                <th class="pb-3 font-medium">ID Único (UUID)</th>
+                                <th class="pb-3 font-medium">Latencia</th>
+                                <th class="pb-3 font-medium">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody" class="text-xs divide-y divide-slate-800/60">
+                            <tr>
+                                <td colspan="4" class="py-6 text-center text-slate-500">Aún no se han enviado documentos en esta sesión.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
+        Proyecto Académico Cloud Computing &bull; Desplegado con Python Boto3 (Infraestructura como Código)
+    </footer>
+
+    <script>
+        let successCount = 0;
+
+        function setExample(name) {
+            document.getElementById('fileNameInput').value = name;
+        }
+
+        document.getElementById('docForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileName = document.getElementById('fileNameInput').value.trim();
+            const apiUrl = document.getElementById('apiUrlInput').value.trim();
+            const btn = document.getElementById('submitBtn');
+            const jsonOutput = document.getElementById('jsonOutput');
+
+            btn.disabled = true;
+            btn.innerHTML = '<span>Procesando en AWS Lambda...</span>';
+            const startTime = performance.now();
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre_archivo: fileName })
+                });
+
+                const endTime = performance.now();
+                const latency = Math.round(endTime - startTime);
+                const data = await response.json();
+
+                document.getElementById('statLatency').textContent = `${latency} ms`;
+                document.getElementById('statStatus').textContent = `HTTP ${response.status}`;
+                document.getElementById('badgeTime').textContent = new Date().toLocaleTimeString();
+
+                jsonOutput.textContent = JSON.stringify(data, null, 2);
+
+                if (response.ok) {
+                    jsonOutput.className = "bg-slate-950 border border-emerald-500/30 rounded-xl p-4 text-xs text-emerald-400 font-mono overflow-x-auto min-h-[130px] leading-relaxed";
+                    successCount++;
+                    document.getElementById('statCount').textContent = successCount;
+                    addHistoryRow(fileName, data.datos?.documento_id || 'N/A', `${latency} ms`);
+                    document.getElementById('fileNameInput').value = '';
+                } else {
+                    jsonOutput.className = "bg-slate-950 border border-rose-500/30 rounded-xl p-4 text-xs text-rose-400 font-mono overflow-x-auto min-h-[130px] leading-relaxed";
+                }
+            } catch (error) {
+                jsonOutput.className = "bg-slate-950 border border-rose-500/30 rounded-xl p-4 text-xs text-rose-400 font-mono overflow-x-auto min-h-[130px] leading-relaxed";
+                jsonOutput.textContent = JSON.stringify({ error: "Error de red o CORS", detalle: error.message }, null, 2);
+                document.getElementById('statStatus').textContent = "ERROR";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>Enviar a la Nube AWS</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>';
+            }
+        });
+
+        function addHistoryRow(name, id, latency) {
+            const tbody = document.getElementById('historyBody');
+            if (successCount === 1) tbody.innerHTML = '';
+
+            const row = document.createElement('tr');
+            row.className = "hover:bg-slate-800/40 transition";
+            row.innerHTML = `
+                <td class="py-3 font-medium text-slate-200">${name}</td>
+                <td class="py-3 font-mono text-slate-400">${id.substring(0, 18)}...</td>
+                <td class="py-3 text-amber-400">${latency}</td>
+                <td class="py-3"><span class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">PROCESADO</span></td>
+            `;
+            tbody.prepend(row);
+        }
+    </script>
+</body>
+</html>
